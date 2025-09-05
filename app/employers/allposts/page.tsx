@@ -1,6 +1,6 @@
 "use client"
 import React, { useState, useEffect } from 'react';
-import { Bell, Search, Plus, Users, Calendar, MapPin, DollarSign } from 'lucide-react';
+import { Search, Plus, Users, Calendar, MapPin, DollarSign, BanknoteIcon } from 'lucide-react';
 import Link from 'next/link';
 import LogoutButton from '../logout/page';
 
@@ -120,10 +120,12 @@ const EmployerDashboard: React.FC = () => {
             <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
             <p className="text-gray-600 mt-1">Manage your job postings and applications</p>
           </div>
+          <Link href="/jobs/post">
           <button className="mt-4 sm:mt-0 bg-[#00a5ec] text-white px-6 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2">
             <Plus size={20} />
             Post New Job
           </button>
+          </Link>
         </div>
 
         {/* Stats Cards */}
@@ -212,7 +214,7 @@ const EmployerDashboard: React.FC = () => {
                         {post.location}
                       </div>
                       <div className="flex items-center gap-1">
-                        <DollarSign size={16} />
+                        <BanknoteIcon size={16} />
                         {formatSalary(post.salary)}
                       </div>
                       <div className="flex items-center gap-1">
@@ -236,14 +238,14 @@ const EmployerDashboard: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex gap-2 mt-4 sm:mt-0">
+                  {/* <div className="flex gap-2 mt-4 sm:mt-0">
                     <button className="px-4 py-2 text-blue-600 border border-blue-600 rounded hover:bg-blue-50">
                       View Applications
                     </button>
                     <button className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
                       Edit
                     </button>
-                  </div>
+                  </div> */}
                 </div>
               </div>
             ))

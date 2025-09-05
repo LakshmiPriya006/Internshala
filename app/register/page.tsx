@@ -314,7 +314,7 @@ export default function MultiStepForm() {
 
       if (res.ok) {
         alert(`Success: ${result.message}`);
-        router.push("/");
+        router.push("/login");
         localStorage.removeItem("formData");
 
       } else {

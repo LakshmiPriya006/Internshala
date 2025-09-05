@@ -55,7 +55,7 @@ export default function PostJobPage() {
       console.log(res);
       if (res.ok) {
         alert("Job/Internship Posted Successfully");
-        router.push("/");
+        router.push("/employers/allposts");
       } else {
         console.error("Failed to post job");
       }
