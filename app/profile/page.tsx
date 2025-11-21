@@ -1,8 +1,8 @@
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOptions } from "@/app/api/auth/options";
 import { Mail, Phone, MapPin, User, Briefcase, GraduationCap, Languages, Target, Heart } from "lucide-react";
 import Link from "next/link";
-import LogoutButton from "@/app/employers/logout/page";
+import LogoutButton from "../../components/LogoutButton";
 
 type Education = {
     collegeName: string;

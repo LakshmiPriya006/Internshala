@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import Link from "next/link";
+import { useSession } from 'next-auth/react';
 import ProtectedRoute from '@/components/ProtectedRoute';
-import { Briefcase, Calendar, FileText, Clock, LogOut, Search, ChevronDown, FileCheck } from 'lucide-react';
+import LogoutButton from '../../components/LogoutButton';
+import { Briefcase, Calendar, FileText, Clock, Search, ChevronDown, FileCheck } from 'lucide-react';
 
 type Application = {
   _id: string;
@@ -19,6 +21,7 @@ export default function MyApplicationsPage() {
   const [loading, setLoading] = useState<boolean>(true);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [sortBy, setSortBy] = useState<string>('newest');
+  const { data: session } = useSession();
 
   useEffect(() => {
     const fetchApplications = async () => {
@@ -97,16 +100,10 @@ export default function MyApplicationsPage() {
               <div className="flex items-center space-x-3">
                 <Link href="/">
                   <button className="border border-[#00a5ec] text-[#00a5ec] px-4 py-1 rounded hover:bg-[#0088c7] hover:text-white">
-                    {/* <Home className="w-4 h-4" /> */}
                     <span>Home</span>
                   </button>
                 </Link>
-                <Link href="/employers/logout">
-                  <button className="flex justify-between items-center text-[white] bg-[#00a5ec] px-4 py-1 rounded hover:bg-[white] hover:text-[#00a5ec] hover:border hover:border-[#00a5ec]">
-                    <LogOut className="w-4 h-4 mr-2" />
-                    <span>Logout</span>
-                  </button>
-                </Link>
+                <LogoutButton />
               </div>
             </div>
           </div>

@@ -2,8 +2,8 @@ import { connectToDatabase } from "@/app/lib/db";
 import Job from "@/app/lib/models/Job.model";
 import Link from "next/link";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-import LogoutButton from "@/app/employers/logout/page";
+import { authOptions } from "@/app/api/auth/options";
+import LogoutButton from "../../components/LogoutButton";
 import ClientJobsFilter from "@/components/ClientJobsFilter";
 import { MapPin, Banknote, Briefcase, Hourglass } from "lucide-react";
 import ProfileDropdown from "@/components/ProfileDropdown";
@@ -62,7 +62,7 @@ export default async function JobsPage({ searchParams }: { searchParams: { locat
         <div>
             <header className="flex justify-between items-center p-4 shadow">
                 <Link href="/">
-                    <img src="https://res.cloudinary.com/ds9pcviv3/image/upload/v1749620678/Screenshot_2025-06-11_111328_nw28ad.png" className="h-[50px]" />
+                    <img src="https://res.cloudinary.com/ds9pcviv3/image/upload/v1749620678/Screenshot_2025-06-11_111328_nw28ad.png" alt="Internshala Logo" className="h-[50px]" />
                 </Link>
                 <div className="flex items-center space-x-4">
                     {session ? (
@@ -80,7 +80,7 @@ export default async function JobsPage({ searchParams }: { searchParams: { locat
             </header>
 
             <div className="p-6">
-                <div className="text-md text-gray-500 flex space-x-2 mb-4 px-[200px]">
+                <div className="text-sm text-gray-500 flex space-x-2 mb-4">
                     <Link href="/" className="hover:underline">Home</Link>
                     <span>›</span>
                     <Link href="/jobs" className="hover:underline">{displayJobType}</Link>

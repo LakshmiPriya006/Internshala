@@ -165,7 +165,9 @@ export default function MultiStepForm() {
         if (!value.trim()) {
           error = "*Required";
         } else if (value.length < 6) {
-          error = "Password must be atleast 6 characters";
+          error = "Password must be at least 6 characters";
+        } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(value)) {
+          error = "Password must contain uppercase, lowercase and number";
         }
         break;
       case "contact":
@@ -313,10 +315,10 @@ export default function MultiStepForm() {
       const result = await res.json();
 
       if (res.ok) {
+        // Clear form data from localStorage on successful registration
+        localStorage.removeItem("formData");
         alert(`Success: ${result.message}`);
         router.push("/login");
-        localStorage.removeItem("formData");
-
       } else {
         if (result.errors && result.errors.length > 0) {
           alert(`Errors:\n${result.errors.join('\n')}`);
@@ -356,7 +358,7 @@ export default function MultiStepForm() {
               <img
                 src="https://res.cloudinary.com/ds9pcviv3/image/upload/v1749545181/Screenshot_2025-06-10_141525_s9ehsl.png"
                 className="h-[50px]"
-                alt="Logo"
+                alt="Internshala Logo"
               />
             </Link>
 

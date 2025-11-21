@@ -64,9 +64,19 @@ export default function Home() {
 
   useEffect(() => {
     const fetchJobs = async () => {
-      const res = await fetch("/api/jobs");
-      const data = await res.json();
-      setJobs(data);
+      try {
+        const res = await fetch("/api/jobs?limit=10");
+        const data = await res.json();
+        
+        if (data.jobs) {
+          setJobs(data.jobs);
+        } else {
+          // Fallback for old API format
+          setJobs(data);
+        }
+      } catch (error) {
+        console.error('Error fetching jobs:', error);
+      }
     };
     fetchJobs();
   }, []);
@@ -120,16 +130,16 @@ export default function Home() {
 
   return (
     <div>
-      <header className="flex items-center justify-between px-6 py-4 shadow-md">
+      <header className="flex flex-col md:flex-row items-center justify-between px-4 md:px-6 py-4 shadow-md gap-4">
         {/* Logo */}
         <Link href="/">
-          <img src="https://res.cloudinary.com/ds9pcviv3/image/upload/v1749545181/Screenshot_2025-06-10_141525_s9ehsl.png" className="h-[50px]" />
+          <img src="https://res.cloudinary.com/ds9pcviv3/image/upload/v1749545181/Screenshot_2025-06-10_141525_s9ehsl.png" alt="Internshala Logo" className="h-[40px] md:h-[50px]" />
         </Link>
 
         {/* Navigation */}
-        <div className="flex items-center space-x-6">
+        <div className="flex items-center space-x-4 md:space-x-6 overflow-x-auto">
           <select onChange={handleChange}
-            className="px-3 py-1 rounded cursor-pointer text-gray-700 hover:text-blue-500">
+            className="px-3 py-1 rounded cursor-pointer text-gray-700 hover:text-blue-500 text-sm md:text-base">
             <option value="">Jobs</option>
             <option value="Job|Work From Home">Work From Home</option>
             <option value="Job|Delhi">Jobs in Delhi</option>
@@ -139,7 +149,7 @@ export default function Home() {
             <option value="Job|Hyderabad">Jobs in Hyderabad</option>
           </select>
 
-          <select onChange={handleChange} className="px-3 py-1 rounded cursor-pointer text-gray-700 hover:text-blue-500">
+          <select onChange={handleChange} className="px-3 py-1 rounded cursor-pointer text-gray-700 hover:text-blue-500 text-sm md:text-base">
             <option>Internships</option>
             <option value="Internship|Work From Home">Work From Home</option>
             <option value="Internship|Delhi">Internships in Delhi</option>
@@ -151,7 +161,7 @@ export default function Home() {
         </div>
 
         {/* Actions */}
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-2 md:space-x-4">
           {!session ? (
             <>
               <button onClick={() => router.push('/login')}
@@ -178,25 +188,24 @@ export default function Home() {
       </header>
 
       <section
-        className="w-full flex justify-between items-center px-10"
+        className="w-full flex flex-col lg:flex-row justify-between items-center px-4 md:px-10 py-8 md:py-12"
         style={{
           background: "radial-gradient(211.08% 43.65% at 33.13% 61.21%, rgb(29, 90, 170) 0%, rgb(0, 43, 103) 100%)",
         }}
       >
         {/* Left Content */}
-        <div className="max-w-xl text-white space-y-6">
-          <h1 className="text-5xl font-bold leading-tight">
+        <div className="max-w-xl text-white space-y-4 md:space-y-6 text-center lg:text-left mb-8 lg:mb-0">
+          <h1 className="text-3xl md:text-5xl font-bold leading-tight">
             India's <span className="text-yellow-400">#1 platform</span>
           </h1>
-          <p className="text-xl">For fresher jobs, internships and courses</p>
+          <p className="text-lg md:text-xl">For fresher jobs, internships and courses</p>
 
           <button onClick={() => router.push('/register')}
-            className="flex items-center gap-2 px-6 py-3 bg-[#2f66c9] text-white text-base font-medium rounded-md border border-[#5d94e9] hover:bg-[#305dc5] transition">
-            <MailIcon className="inline-block w-5 h-5 text-white" />
-
+            className="flex items-center gap-2 px-4 md:px-6 py-2 md:py-3 bg-[#2f66c9] text-white text-sm md:text-base font-medium rounded-md border border-[#5d94e9] hover:bg-[#305dc5] transition mx-auto lg:mx-0">
+            <MailIcon className="inline-block w-4 h-4 md:w-5 md:h-5 text-white" />
             Continue with Email
           </button>
-          <p className="text-md text-white">
+          <p className="text-sm md:text-md text-white">
             By continuing, you agree to our <span className="underline">T&C.</span>
           </p>
         </div>
@@ -204,8 +213,8 @@ export default function Home() {
         {/* Right Image */}
         <img
           src="https://internshala.com/static/images/homepage/banner/r767_v1.webp"
-          alt="Hero Visual"
-          className="w-[500px] h-[100%] object-contain"
+          alt="Students working on laptops - Find your dream internship"
+          className="w-full max-w-[300px] md:max-w-[400px] lg:w-[500px] h-auto object-contain"
         />
       </section>
       <SingleImageMarquee />

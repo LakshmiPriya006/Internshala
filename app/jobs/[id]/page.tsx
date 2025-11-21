@@ -3,7 +3,7 @@ import Job from "@/app/lib/models/Job.model";
 import { MapPin, PlayCircleIcon, Banknote, Briefcase, Hourglass } from "lucide-react";
 import Link from "next/link";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOptions } from "@/app/api/auth/options";
 import LogoutButton from "@/app/employers/logout/page";
 
 type JobType = {

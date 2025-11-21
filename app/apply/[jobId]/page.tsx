@@ -34,20 +34,41 @@ export default function ApplyPage() {
 
   const handleApply = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-    const res = await fetch('/api/apply', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ jobId, coverLetter, experience })
-    });
-
-    if (res.ok) {
-      alert('Application Submitted!');
-      router.push('/my-applications');
-    } else {
-      alert('Error applying.');
+    
+    if (!coverLetter.trim() || coverLetter.length < 20) {
+      alert('Please write a cover letter of at least 20 characters.');
+      return;
     }
-    setLoading(false);
+    
+    setLoading(true);
+    
+    try {
+      const res = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          jobId: Array.isArray(jobId) ? jobId[0] : jobId, 
+          coverLetter: coverLetter.trim(), 
+          experience: experience.trim() 
+        })
+      });
+
+      const result = await res.json();
+
+      if (res.ok) {
+        alert('Application submitted successfully!');
+        router.push('/my-applications');
+      } else if (res.status === 409) {
+        alert('You have already applied for this position.');
+      } else {
+        alert(result.error || 'Error submitting application.');
+      }
+    } catch (error) {
+      console.error('Application error:', error);
+      alert('Network error. Please check your connection and try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const CV_TEMPLATES = {
@@ -86,7 +107,7 @@ export default function ApplyPage() {
     <ProtectedRoute requiredRole="user">
       <header className="flex items-center justify-between px-6 py-4 shadow-md">
         <Link href="/">
-          <img src="https://res.cloudinary.com/ds9pcviv3/image/upload/v1749545181/Screenshot_2025-06-10_141525_s9ehsl.png" className="h-[50px]" />
+          <img src="https://res.cloudinary.com/ds9pcviv3/image/upload/v1749545181/Screenshot_2025-06-10_141525_s9ehsl.png" alt="Internshala Logo" className="h-[50px]" />
         </Link>
 
         <div className="flex items-center space-x-4">
@@ -95,8 +116,8 @@ export default function ApplyPage() {
               Home
             </button>
           </Link>
-          <Link href="/employers/logout">
-            <button className="border border-[#00a5ec] text-[#00a5ec] px-4 py-1 rounded hover:bg-[#0088c7] hover:text-white">
+          <Link href="/">
+            <button className="border border-[#00a5ec] text-[#00a5ec] px-4 py-1 rounded hover:bg-[#0088c7] hover:text-white" onClick={() => { localStorage.clear(); }}>
               Logout
             </button>
           </Link>
