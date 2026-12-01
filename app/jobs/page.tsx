@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { connectToDatabase } from "@/app/lib/db";
 import Job from "@/app/lib/models/Job.model";
 import Link from "next/link";

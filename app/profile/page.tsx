@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/options";
 import { Mail, Phone, MapPin, User, Briefcase, GraduationCap, Languages, Target, Heart } from "lucide-react";
